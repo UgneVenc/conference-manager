@@ -3,6 +3,11 @@
 @section('title', $conference->title)
 
 @section('content')
+    @if (session('success'))
+        <div class="alert alert-success" role="status">
+            {{ session('success') }}
+        </div>
+    @endif
     <article>
         <h1 class="mb-4">{{ $conference->title }}</h1>
 
