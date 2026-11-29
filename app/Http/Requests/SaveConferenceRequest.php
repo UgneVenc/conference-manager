@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreConferenceRequest extends FormRequest
+class SaveConferenceRequest extends FormRequest
 {
     public function authorize(): bool
     {

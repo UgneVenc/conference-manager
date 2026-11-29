@@ -19,4 +19,10 @@ return [
     'field_text' => 'Įveskite tekstą.',
     'field_max' => 'Įveskite ne daugiau kaip :max simbolių.',
     'invalid_date' => 'Pasirinkite tinkamą datą.',
+    'edit_conference' => 'Redaguoti',
+    'update_conference' => 'Išsaugoti pakeitimus',
+    'delete_conference' => 'Šalinti',
+    'confirm_delete_conference' => 'Ar tikrai nori pašalinti šią konferenciją?',
+    'conference_updated' => 'Konferencijos duomenys atnaujinti.',
+    'conference_deleted' => 'Konferencija pašalinta.',
 ];

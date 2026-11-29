@@ -12,7 +12,19 @@ if (app()->environment('local')) {
 
     Route::post('/conferences', [ConferenceController::class, 'store'])
         ->name('conferences.store');
-}
+
+    Route::get('/conferences/{conference}/edit', [ConferenceController::class, 'edit'])
+    ->whereNumber('conference')
+    ->name('conferences.edit');
+
+    Route::put('/conferences/{conference}', [ConferenceController::class, 'update'])
+        ->whereNumber('conference')
+        ->name('conferences.update');
+
+    Route::delete('/conferences/{conference}', [ConferenceController::class, 'destroy'])
+        ->whereNumber('conference')
+        ->name('conferences.destroy');
+    }
 
 Route::get('/conferences/{conference}', [ConferenceController::class, 'show'])
     ->whereNumber('conference')
