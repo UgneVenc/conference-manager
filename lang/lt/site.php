@@ -25,4 +25,10 @@ return [
     'confirm_delete_conference' => 'Ar tikrai nori pašalinti šią konferenciją?',
     'conference_updated' => 'Konferencijos duomenys atnaujinti.',
     'conference_deleted' => 'Konferencija pašalinta.',
+    'login' => 'Prisijungti',
+    'logout' => 'Atsijungti',
+    'email' => 'El. paštas',
+    'password' => 'Slaptažodis',
+    'invalid_email' => 'Įveskite tinkamą el. pašto adresą.',
+    'invalid_credentials' => 'Neteisingas el. paštas arba slaptažodis.',
 ];

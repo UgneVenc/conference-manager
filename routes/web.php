@@ -2,11 +2,21 @@
 
 use App\Http\Controllers\ConferenceController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
 Route::get('/', [ConferenceController::class, 'index'])
     ->name('conferences.index');
 
-if (app()->environment('local')) {
+    Route::middleware('guest')->group(function () {
+        Route::get('/login', [AuthController::class, 'create'])
+            ->name('login');
+
+        Route::post('/login', [AuthController::class, 'store'])
+            ->middleware('throttle:5,1')
+            ->name('login.store');
+    });
+
+Route::middleware('auth')->group(function () {
     Route::get('/conferences/create', [ConferenceController::class, 'create'])
         ->name('conferences.create');
 
@@ -24,7 +34,10 @@ if (app()->environment('local')) {
     Route::delete('/conferences/{conference}', [ConferenceController::class, 'destroy'])
         ->whereNumber('conference')
         ->name('conferences.destroy');
-    }
+
+        Route::post('/logout', [AuthController::class, 'destroy'])
+        ->name('logout');
+    });
 
 Route::get('/conferences/{conference}', [ConferenceController::class, 'show'])
     ->whereNumber('conference')

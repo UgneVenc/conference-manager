@@ -35,6 +35,20 @@
                     {{ __('site.conferences') }}
                 </a>
             </div>
+            <div class="ms-auto">
+                @auth
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-light">
+                            {{ __('site.logout') }}
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-outline-light">
+                        {{ __('site.login') }}
+                    </a>
+                @endauth
+            </div>
         </div>
     </nav>
 
