@@ -10,7 +10,7 @@
 <body class="bg-light">
     <nav class="navbar navbar-dark navbar-expand-md bg-dark"
          aria-label="{{ __('site.navigation') }}"
-         x-data="{ menuOpen: false }">
+         x-data="navigation">
         <div class="container">
             <a class="navbar-brand" href="{{ url('/') }}">
                 {{ __('site.name') }}
@@ -20,8 +20,8 @@
                     class="btn btn-outline-light d-md-none"
                     aria-controls="mobile-navigation"
                     aria-expanded="false"
-                    x-bind:aria-expanded="menuOpen.toString()"
-                    x-on:click="menuOpen = !menuOpen">
+                    x-bind:aria-expanded="menuExpanded"
+                    x-on:click="toggleMenu">
                 {{ __('site.menu') }}
             </button>
 
@@ -35,7 +35,21 @@
                     {{ __('site.conferences') }}
                 </a>
             </div>
-            <div class="ms-auto">
+            <div class="ms-auto d-flex flex-wrap gap-2">
+                <div class="d-flex gap-1" role="group" aria-label="{{ __('site.language') }}">
+                    <form method="POST" action="{{ route('language.update', 'lt') }}">
+                        @csrf
+                        <button class="btn btn-outline-light" type="submit"
+                                aria-pressed="{{ app()->isLocale('lt') ? 'true' : 'false' }}"
+                                lang="lt">Lietuvių</button>
+                    </form>
+                    <form method="POST" action="{{ route('language.update', 'en') }}">
+                        @csrf
+                        <button class="btn btn-outline-light" type="submit"
+                                aria-pressed="{{ app()->isLocale('en') ? 'true' : 'false' }}"
+                                lang="en">English</button>
+                    </form>
+                </div>
                 @auth
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

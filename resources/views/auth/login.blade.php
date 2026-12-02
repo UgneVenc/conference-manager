@@ -3,7 +3,7 @@
 @section('title', __('site.login'))
 
 @section('content')
-    <div class="mx-auto" style="">
+    <div class="mx-auto">
         <div class="row justify-content-center">
             <div class="col-12 col-md-6">
                 <h1 class="mb-4">{{ __('site.login') }}</h1>

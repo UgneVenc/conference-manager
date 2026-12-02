@@ -3,6 +3,7 @@
     'description' => ['textarea', 'conference_description'],
     'conference_date' => ['date', 'conference_date'],
     'address' => ['text', 'conference_address'],
+    'capacity' => ['number', 'conference_capacity'],
 ] as $field => [$type, $label])
         @php
             $value = null;
@@ -27,7 +28,8 @@
             <input id="{{ $field }}" name="{{ $field }}" type="{{ $type }}"
                    value="{{ old($field, $value) }}"
                    class="form-control @error($field) is-invalid @enderror"
-                   @if ($type === 'text') maxlength="255" @endif required>
+                   @if ($type === 'text') maxlength="255" @endif
+                   @if ($field === 'capacity') min="1" max="10000" @else required @endif>
         @endif
 
         @error($field)

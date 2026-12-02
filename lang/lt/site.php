@@ -31,4 +31,11 @@ return [
     'password' => 'Slaptažodis',
     'invalid_email' => 'Įveskite tinkamą el. pašto adresą.',
     'invalid_credentials' => 'Neteisingas el. paštas arba slaptažodis.',
+    'language' => 'Kalba',
+    'conference_capacity' => 'Dalyvių skaičius',
+    'capacity_unavailable' => 'Nenurodyta',
+    'invalid_capacity' => 'Įveskite sveikąjį skaičių nuo 1 iki 10 000.',
+    'not_found' => 'Puslapis nerastas',
+    'page_expired' => 'Sesija baigėsi. Atidarykite puslapį iš naujo.',
+    'too_many_requests' => 'Per daug bandymų. Palaukite minutę ir bandykite dar kartą.',
 ];

@@ -42,8 +42,8 @@
                                 <form method="POST"
                                       action="{{ route('conferences.destroy', $conference) }}"
                                       data-confirm-message="{{ __('site.confirm_delete_conference') }}"
-                                      x-data
-                                      x-on:submit="if (!window.confirm($el.dataset.confirmMessage)) $event.preventDefault()">
+                                      x-data="deleteConfirmation"
+                                      x-on:submit="confirmDelete">
                                     @csrf
                                     @method('DELETE')
 

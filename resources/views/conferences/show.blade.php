@@ -20,6 +20,8 @@
 
             <dt>{{ __('site.conference_description') }}</dt>
             <dd>{{ $conference->description }}</dd>
+            <dt>{{ __('site.conference_capacity') }}</dt>
+            <dd>{{ $conference->capacity ?? __('site.capacity_unavailable') }}</dd>
         </dl>
     </article>
 

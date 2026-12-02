@@ -11,12 +11,14 @@ class Conference extends Model
         'description',
         'conference_date',
         'address',
+        'capacity',
     ];
 
     protected function casts(): array
     {
         return [
             'conference_date' => 'date',
+            'capacity' => 'integer',
         ];
     }
 }

@@ -18,6 +18,7 @@ class SaveConferenceRequest extends FormRequest
             'description' => ['required', 'string'],
             'conference_date' => ['required', 'date_format:Y-m-d'],
             'address' => ['required', 'string', 'max:255'],
+            'capacity' => ['nullable', 'integer', 'between:1,10000'],
         ];
     }
 
@@ -27,6 +28,8 @@ class SaveConferenceRequest extends FormRequest
             'required' => __('site.field_required'),
             'string' => __('site.field_text'),
             'max' => __('site.field_max'),
+            'capacity.integer' => __('site.invalid_capacity'),
+            'capacity.between' => __('site.invalid_capacity'),
             'conference_date.date_format' => __('site.invalid_date'),
         ];
     }
